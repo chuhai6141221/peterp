@@ -1,0 +1,12 @@
+name = "peterp"
+compatibility_date = "2026-05-14"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "peterp-production"
+database_id = "replace-with-your-d1-database-id"
+preview_database_id = "replace-with-your-preview-d1-database-id"
+
+# Copy this file to wrangler.toml after creating the D1 database.
+# Keep real database IDs out of screenshots and shared chats.

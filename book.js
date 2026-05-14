@@ -36,7 +36,7 @@ const getBookingShopId = () => {
   const params = new URLSearchParams(window.location.search);
   const requestedShopId = params.get("shop");
   const profiles = loadShopProfiles();
-  if (requestedShopId && profiles.some((shop) => shop.id === requestedShopId)) {
+  if (requestedShopId) {
     return requestedShopId;
   }
   try {
@@ -57,6 +57,25 @@ const scopedStorageKey = (key) => `${key}:${activeShopId}`;
 const servicesStorageKey = scopedStorageKey(baseServicesStorageKey);
 const appointmentsStorageKey = scopedStorageKey(baseAppointmentsStorageKey);
 const settingsStorageKey = scopedStorageKey(baseSettingsStorageKey);
+const apiShopPath = `/api/shops/${encodeURIComponent(activeShopId)}`;
+const canUseApi = () => window.location.protocol === "http:" || window.location.protocol === "https:";
+
+const apiRequest = async (path, options = {}) => {
+  if (!canUseApi()) return null;
+  try {
+    const response = await fetch(path, {
+      ...options,
+      headers: {
+        "content-type": "application/json",
+        ...(options.headers || {}),
+      },
+    });
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  }
+};
 
 const defaultSettings = {
   shopName: activeShopProfile.shopName || "Greenline Grooming",
@@ -345,6 +364,32 @@ const renderTimes = () => {
   }
 };
 
+const hydrateFromApi = async () => {
+  const payload = await apiRequest(`${apiShopPath}/bootstrap`);
+  const data = payload?.data;
+  if (!payload?.ok || !data) return;
+
+  if (Array.isArray(data.services) && data.services.length > 0) {
+    services = data.services;
+    selectedServiceId = services.find((service) => service.isActive !== false)?.id || services[0].id;
+    localStorage.setItem(servicesStorageKey, JSON.stringify(services));
+  }
+  if (Array.isArray(data.bookings)) {
+    localStorage.setItem(appointmentsStorageKey, JSON.stringify(data.bookings));
+  }
+  if (data.settings) {
+    shopSettings = {
+      ...defaultSettings,
+      ...data.settings,
+    };
+    localStorage.setItem(settingsStorageKey, JSON.stringify(shopSettings));
+  }
+
+  renderPageSettings();
+  renderTimes();
+  renderServices();
+};
+
 const saveBookingRequest = (formData) => {
   const selected = serviceById(selectedServiceId);
   const appointments = loadAppointments();
@@ -362,10 +407,19 @@ const saveBookingRequest = (formData) => {
     status: "Pending",
     notes: formData.get("notes") || "Customer submitted from public booking page",
     smsOptIn: formData.get("smsOptIn") === "on",
+    depositRequired: shopSettings.depositEnabled ? shopSettings.depositAmount : 0,
+    depositStatus: shopSettings.depositEnabled ? "Required" : "Not collected",
   };
 
   localStorage.setItem(appointmentsStorageKey, JSON.stringify([appointment, ...appointments]));
   return appointment;
+};
+
+const saveBookingRequestToApi = async (appointment) => {
+  await apiRequest(`${apiShopPath}/bookings`, {
+    method: "POST",
+    body: JSON.stringify(appointment),
+  });
 };
 
 const bindEvents = () => {
@@ -381,10 +435,11 @@ const bindEvents = () => {
   document.getElementById("customerBookingForm").addEventListener("submit", (event) => {
     event.preventDefault();
     const appointment = saveBookingRequest(new FormData(event.currentTarget));
+    saveBookingRequestToApi(appointment);
     event.currentTarget.reset();
     document.querySelector('input[name="date"]').value = getToday();
     renderTimes();
-    showToast(`${appointment.petName}'s request was sent. Greenline will confirm by text.`);
+    showToast(`${appointment.petName}'s request was sent. ${shopSettings.shopName} will confirm by text.`);
   });
 };
 
@@ -397,6 +452,7 @@ const init = () => {
   renderTimes();
   renderServices();
   bindEvents();
+  hydrateFromApi();
 };
 
 init();

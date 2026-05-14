@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "include": ["/api/*"],
+  "exclude": [
+    "/",
+    "/index.html",
+    "/book.html",
+    "/admin.html",
+    "/styles.css",
+    "/app.js",
+    "/book.js",
+    "/admin.js"
+  ]
+}

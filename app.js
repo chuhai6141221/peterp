@@ -687,6 +687,85 @@ const setSessionShop = (shopId) => {
   );
 };
 
+const canUseApi = () => window.location.protocol === "http:" || window.location.protocol === "https:";
+
+const apiRequest = async (path, options = {}) => {
+  if (!canUseApi()) return null;
+  try {
+    const response = await fetch(path, {
+      ...options,
+      headers: {
+        "content-type": "application/json",
+        ...(options.headers || {}),
+      },
+    });
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  }
+};
+
+const syncShopToApi = async (shop) => {
+  await apiRequest("/api/shops", {
+    method: "POST",
+    body: JSON.stringify(shop),
+  });
+};
+
+const syncBookingToApi = async (appointment) => {
+  await apiRequest(`/api/shops/${encodeURIComponent(activeShopId)}/bookings`, {
+    method: "POST",
+    body: JSON.stringify(appointment),
+  });
+};
+
+const hydrateWorkspaceFromApi = async () => {
+  if (!hasActiveSession()) return;
+  const payload = await apiRequest(`/api/shops/${encodeURIComponent(activeShopId)}/bootstrap`);
+  const data = payload?.data;
+  if (!payload?.ok || !data) return;
+
+  if (data.shop) {
+    activeShopProfile = {
+      ...activeShopProfile,
+      shopName: data.shop.shopName || activeShopProfile.shopName,
+      ownerName: data.shop.ownerName || activeShopProfile.ownerName,
+      email: data.shop.email || activeShopProfile.email,
+      phone: data.shop.phone || activeShopProfile.phone,
+      timezone: data.shop.timezone || activeShopProfile.timezone,
+    };
+  }
+  if (Array.isArray(data.services) && data.services.length > 0) {
+    services = data.services;
+    saveServices();
+  }
+  if (Array.isArray(data.bookings)) {
+    appointments = data.bookings;
+    saveAppointments();
+  }
+  if (Array.isArray(data.clients)) {
+    clients = data.clients;
+    saveClients();
+  }
+  if (Array.isArray(data.waitlist)) {
+    waitlistItems = data.waitlist;
+    saveWaitlist();
+  }
+  if (data.settings) {
+    shopSettings = {
+      ...shopSettings,
+      ...data.settings,
+    };
+    saveSettings();
+  }
+
+  renderShopLabels();
+  renderSelects();
+  renderWaitlist();
+  refresh();
+};
+
 const hasActiveSession = () => {
   try {
     const session = JSON.parse(localStorage.getItem(sessionStorageKey));
@@ -1684,13 +1763,14 @@ const addAppointment = (formData, status = "Pending") => {
   };
   appointments = [appointment, ...appointments];
   saveAppointments();
+  syncBookingToApi(appointment);
   upsertClientFromAppointment(appointment);
   refresh();
   return appointment;
 };
 
 const bindEvents = () => {
-  document.getElementById("loginForm").addEventListener("submit", (event) => {
+  document.getElementById("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const email = document.getElementById("loginEmail").value.trim().toLowerCase();
     const password = document.getElementById("loginPassword").value;
@@ -1699,11 +1779,12 @@ const bindEvents = () => {
       showToast("Email or password does not match a shop workspace.");
       return;
     }
+    await syncShopToApi(shop);
     setSessionShop(shop.id);
     window.location.reload();
   });
 
-  document.getElementById("onboardingForm").addEventListener("submit", (event) => {
+  document.getElementById("onboardingForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const email = String(formData.get("email")).trim().toLowerCase();
@@ -1729,6 +1810,7 @@ const bindEvents = () => {
     shopProfiles = [shop, ...shopProfiles];
     saveShopProfiles();
     seedNewShopWorkspace(shop);
+    await syncShopToApi(shop);
     setSessionShop(shop.id);
     window.location.reload();
   });
@@ -2226,6 +2308,7 @@ const init = () => {
   setDefaultDates();
   refresh();
   bindEvents();
+  hydrateWorkspaceFromApi();
 };
 
 init();

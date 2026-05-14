@@ -1,0 +1,9 @@
+{
+  "name": "peterp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check app.js && node --check book.js && node --check admin.js && node --check 'functions/api/[[path]].js'"
+  }
+}
