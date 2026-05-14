@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Greenline Grooming | Coatly</title>
+    <meta
+      name="description"
+      content="Book a pet grooming appointment with Greenline Grooming."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="customer-body">
+    <header class="customer-header">
+      <a class="brand customer-brand" href="index.html" aria-label="Back to Coatly Studio">
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <div>
+          <p class="eyebrow">Book</p>
+          <h1 id="customerShopName">Greenline Grooming</h1>
+        </div>
+      </a>
+      <a class="ghost-button" id="customerCallButton" href="tel:+14155550198">Call shop</a>
+    </header>
+
+    <main class="customer-shell">
+      <section class="customer-hero" aria-labelledby="bookingTitle">
+        <div class="customer-hero-copy">
+          <p class="eyebrow" id="customerBookingLabel">Online Booking</p>
+          <h2 id="bookingTitle">Book a calmer grooming day.</h2>
+          <p id="customerBookingDescription">
+            Choose a service, share a few pet details, and the shop will confirm your time by text.
+          </p>
+          <div class="trust-strip" aria-label="Shop highlights">
+            <span id="customerRatingBadge">4.9 Google</span>
+            <span id="customerDepositBadge">$25 deposit</span>
+            <span id="customerAvailabilityBadge">Open time slots</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="customer-layout">
+        <form class="surface customer-booking-form" id="customerBookingForm">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Step 1</p>
+              <h3>Choose a service</h3>
+            </div>
+            <span class="rating" id="selectedServicePrice">$112</span>
+          </div>
+
+          <div class="service-picker" id="customerServices"></div>
+
+          <div class="section-heading compact form-section-title">
+            <div>
+              <p class="eyebrow">Step 2</p>
+              <h3>Pet details</h3>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Pet parent
+              <input name="clientName" autocomplete="name" required placeholder="Your name" />
+            </label>
+            <label>
+              Mobile
+              <input name="phone" autocomplete="tel" required placeholder="(555) 000-0000" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Pet name
+              <input name="petName" required placeholder="Pet name" />
+            </label>
+            <label>
+              Breed
+              <input name="breed" required placeholder="Golden Retriever" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Pet size
+              <select name="petSize">
+                <option>Small</option>
+                <option selected>Medium</option>
+                <option>Large</option>
+                <option>Extra large</option>
+              </select>
+            </label>
+            <label>
+              Preferred date
+              <input name="date" type="date" required />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              <span id="timeFieldLabel">Preferred time</span>
+              <select name="time" id="customerTimeSelect"></select>
+            </label>
+            <label>
+              Notes
+              <input name="notes" placeholder="Allergies, coat condition, behavior notes" />
+            </label>
+          </div>
+
+          <label class="toggle-row setting-toggle">
+            <input name="smsOptIn" type="checkbox" />
+            <span>I agree to receive appointment text reminders. Reply STOP to opt out.</span>
+          </label>
+
+          <button class="primary-button full" id="customerSubmitButton" type="submit">
+            Request appointment
+          </button>
+        </form>
+
+        <aside class="confirmation-panel surface" aria-labelledby="summaryTitle">
+          <p class="eyebrow">What happens next</p>
+          <h3 id="summaryTitle">The shop confirms by text.</h3>
+          <div class="summary-list">
+            <div>
+              <strong>1</strong>
+              <span id="reviewStep">Greenline reviews your request and available groomers.</span>
+            </div>
+            <div>
+              <strong>2</strong>
+              <span id="depositStep">You receive a confirmation text and deposit link.</span>
+            </div>
+            <div>
+              <strong>3</strong>
+              <span id="reminderStep">Reminder texts go out before the appointment.</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="book.js?v=commercial-flow"></script>
+  </body>
+</html>

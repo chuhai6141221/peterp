@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coatly | Pet Grooming Bookings</title>
+    <meta
+      name="description"
+      content="A clean appointment workspace for independent pet grooming shops."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-locked">
+    <section class="auth-screen" id="authScreen" aria-labelledby="authHeading">
+      <div class="auth-panel">
+        <div class="brand auth-brand">
+          <div class="brand-mark" aria-hidden="true">C</div>
+          <div>
+            <p class="eyebrow">Coatly</p>
+            <h1 id="authHeading">Studio Login</h1>
+          </div>
+        </div>
+
+        <div class="auth-grid">
+          <form class="surface auth-card" id="loginForm">
+            <div>
+              <p class="eyebrow">Existing Shop</p>
+              <h2>Sign in</h2>
+            </div>
+            <label>
+              Work email
+              <input id="loginEmail" type="email" autocomplete="email" required value="owner@greenlinegrooming.com" />
+            </label>
+            <label>
+              Password
+              <input id="loginPassword" type="password" autocomplete="current-password" required value="demo123" />
+            </label>
+            <button class="primary-button full" type="submit">Sign in</button>
+            <p class="form-helper">Demo password: demo123</p>
+          </form>
+
+          <form class="surface auth-card" id="onboardingForm">
+            <div>
+              <p class="eyebrow">New Shop Setup</p>
+              <h2>Launch a workspace</h2>
+            </div>
+            <div class="form-row">
+              <label>
+                Shop name
+                <input name="shopName" required placeholder="Maple Paw Grooming" />
+              </label>
+              <label>
+                Owner name
+                <input name="ownerName" required placeholder="Jordan Lee" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Work email
+                <input name="email" type="email" required placeholder="owner@shop.com" />
+              </label>
+              <label>
+                Mobile
+                <input name="phone" autocomplete="tel" placeholder="(555) 000-0000" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Password
+                <input name="password" type="password" required minlength="6" placeholder="At least 6 characters" />
+              </label>
+              <label>
+                Timezone
+                <select name="timezone">
+                  <option value="America/New_York">Eastern</option>
+                  <option value="America/Chicago">Central</option>
+                  <option value="America/Denver">Mountain</option>
+                  <option value="America/Los_Angeles" selected>Pacific</option>
+                </select>
+              </label>
+            </div>
+            <label class="toggle-row setting-toggle auth-consent">
+              <input name="smsOptInPolicy" type="checkbox" checked />
+              <span>Collect customer text-message consent during booking</span>
+            </label>
+            <button class="ghost-button full" type="submit">Create shop</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">C</div>
+          <div>
+            <p class="eyebrow">Coatly</p>
+            <h1>Studio</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Main">
+          <button class="nav-item active" data-view="dashboard" type="button">
+            <span aria-hidden="true">01</span>
+            Dashboard
+          </button>
+          <button class="nav-item" data-view="calendar" type="button">
+            <span aria-hidden="true">02</span>
+            Schedule
+          </button>
+          <button class="nav-item" data-view="clients" type="button">
+            <span aria-hidden="true">03</span>
+            Clients
+          </button>
+          <button class="nav-item" data-view="history" type="button">
+            <span aria-hidden="true">04</span>
+            History
+          </button>
+          <button class="nav-item" data-view="services" type="button">
+            <span aria-hidden="true">05</span>
+            Services
+          </button>
+          <button class="nav-item" data-view="settings" type="button">
+            <span aria-hidden="true">06</span>
+            Settings
+          </button>
+        </nav>
+
+        <div class="photo-card">
+          <img
+            src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=900&q=80"
+            alt="Small dog after a grooming appointment"
+          />
+          <div>
+            <p class="eyebrow">Next Pickup</p>
+            <strong id="nextPickup">Milo at 3:45 PM</strong>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="todayLabel">Wednesday, May 13</p>
+            <h2 id="viewTitle">Dashboard</h2>
+          </div>
+          <div class="topbar-actions">
+            <select id="shopSwitcher" class="shop-switcher" aria-label="Switch shop"></select>
+            <div class="search-box">
+              <label class="sr-only" for="globalSearch">Search</label>
+              <input id="globalSearch" type="search" placeholder="Search name, phone tail, email, pet" />
+            </div>
+            <button class="ghost-button" type="button" id="openBookingButton">Public page</button>
+            <button class="primary-button" type="button" id="quickAddButton">New booking</button>
+            <button class="ghost-button" type="button" id="signOutButton">Sign out</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard" aria-labelledby="dashboardHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Live Shop</p>
+              <h3 id="dashboardHeading">Today at Greenline Grooming</h3>
+            </div>
+            <div class="status-pill">Open until 6:00 PM</div>
+          </div>
+
+          <div class="metric-grid" id="metricGrid"></div>
+
+          <div class="dashboard-grid">
+            <section class="surface booking-console" aria-labelledby="consoleHeading">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Front Desk</p>
+                  <h3 id="consoleHeading">Create Appointment</h3>
+                </div>
+                <span class="mini-count" id="depositPreview">$25 deposit</span>
+              </div>
+              <form id="bookingForm" class="booking-form">
+                <div class="booking-lookup">
+                  <label>
+                    Find existing client or pet
+                    <input
+                      id="bookingLookup"
+                      type="search"
+                      placeholder="Search name, phone, email, or pet"
+                      autocomplete="off"
+                    />
+                  </label>
+                  <div class="lookup-results" id="bookingLookupResults"></div>
+                </div>
+                <div class="form-row">
+                  <label>
+                    Client name
+                    <input name="clientName" autocomplete="name" required value="Harper Stone" />
+                  </label>
+                  <label>
+                    Mobile
+                    <input name="phone" autocomplete="tel" required value="(415) 555-0198" />
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label>
+                    Pet name
+                    <input name="petName" required value="Milo" />
+                  </label>
+                  <label>
+                    Breed
+                    <input name="breed" required value="Mini Goldendoodle" />
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label>
+                    Service
+                    <select name="serviceId" id="serviceSelect"></select>
+                  </label>
+                  <label>
+                    Pet size
+                    <select name="petSize">
+                      <option>Small</option>
+                      <option selected>Medium</option>
+                      <option>Large</option>
+                      <option>Extra large</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label>
+                    Groomer
+                    <select name="groomer" id="groomerSelect"></select>
+                  </label>
+                  <label>
+                    Date
+                    <input name="date" type="date" required />
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label>
+                    Time
+                    <select name="time" id="timeSelect"></select>
+                  </label>
+                  <label>
+                    Notes
+                    <input name="notes" value="Sensitive paws, use lavender shampoo" />
+                  </label>
+                </div>
+                <label class="toggle-row setting-toggle">
+                  <input name="smsOptIn" type="checkbox" checked />
+                  <span>Client agreed to receive appointment text reminders</span>
+                </label>
+                <button class="primary-button full" type="submit">Book appointment</button>
+              </form>
+            </section>
+
+            <section class="surface" aria-labelledby="todayHeading">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Appointments</p>
+                  <h3 id="todayHeading">Today</h3>
+                </div>
+                <button class="text-button" type="button" data-view-shortcut="calendar">View all</button>
+              </div>
+              <div class="appointment-list" id="todayAppointments"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="calendar" aria-labelledby="calendarHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Schedule</p>
+              <h3 id="calendarHeading">Week Board</h3>
+            </div>
+            <div class="segmented-control" id="dayFilters" aria-label="Filter by day"></div>
+          </div>
+          <div class="calendar-layout">
+            <section class="surface">
+              <div class="calendar-timeline" id="calendarTimeline"></div>
+            </section>
+            <aside class="surface agenda-panel">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Queue</p>
+                  <h3>Waitlist</h3>
+                </div>
+                <span class="mini-count" id="waitlistCount">4 pets</span>
+              </div>
+              <div class="waitlist" id="waitlist"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="clients" aria-labelledby="clientsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CRM</p>
+              <h3 id="clientsHeading">Clients & Pets</h3>
+            </div>
+            <div class="header-actions">
+              <button class="ghost-button" type="button" id="addClientButton">Add client</button>
+              <span class="status-pill" id="clientCount">0 profiles</span>
+            </div>
+          </div>
+          <div class="client-grid" id="clientGrid"></div>
+        </section>
+
+        <section class="view" id="history" aria-labelledby="historyHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Service Records</p>
+              <h3 id="historyHeading">History</h3>
+            </div>
+            <span class="status-pill" id="historyCount">0 records</span>
+          </div>
+
+          <section class="surface history-filters" aria-label="History filters">
+            <div class="form-row">
+              <label class="date-picker-field">
+                From date
+                <input id="historyStartDate" type="hidden" data-history-filter />
+                <button
+                  class="date-picker-button"
+                  type="button"
+                  data-date-picker-trigger="historyStartDate"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                >
+                  <span data-date-display="historyStartDate">Any start date</span>
+                  <span class="calendar-glyph" aria-hidden="true"></span>
+                </button>
+              </label>
+              <label class="date-picker-field">
+                To date
+                <input id="historyEndDate" type="hidden" data-history-filter />
+                <button
+                  class="date-picker-button"
+                  type="button"
+                  data-date-picker-trigger="historyEndDate"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                >
+                  <span data-date-display="historyEndDate">Any end date</span>
+                  <span class="calendar-glyph" aria-hidden="true"></span>
+                </button>
+              </label>
+            </div>
+            <div class="history-filter-grid">
+              <label>
+                Client or pet
+                <input id="historySearch" type="search" placeholder="Search client, phone, pet, breed" />
+              </label>
+              <label>
+                Time
+                <select id="historyTimeOfDay">
+                  <option value="all">All day</option>
+                  <option value="morning">Morning</option>
+                  <option value="afternoon">Afternoon</option>
+                  <option value="late">Late day</option>
+                </select>
+              </label>
+              <label>
+                Status
+                <select id="historyStatus">
+                  <option value="all">All statuses</option>
+                </select>
+              </label>
+              <div class="history-filter-actions">
+                <span class="mini-count" id="historyRevenue">$0 value</span>
+                <button class="ghost-button compact-button" type="button" id="clearHistoryFilters">
+                  Clear
+                </button>
+              </div>
+            </div>
+            <div class="date-popover" id="historyDatePicker" role="dialog" aria-label="Choose date" hidden>
+              <div class="date-picker-topbar">
+                <button class="icon-button" type="button" id="datePickerPrev" aria-label="Previous month">
+                  &lt;
+                </button>
+                <strong id="datePickerMonth">May 2026</strong>
+                <button class="icon-button" type="button" id="datePickerNext" aria-label="Next month">
+                  &gt;
+                </button>
+              </div>
+              <div class="date-picker-weekdays" aria-hidden="true">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+              </div>
+              <div class="date-picker-grid" id="datePickerGrid"></div>
+              <div class="date-picker-tools">
+                <button class="text-button" type="button" id="datePickerToday">Today</button>
+                <button class="text-button" type="button" id="datePickerClear">Clear date</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="metric-grid history-metric-grid" id="historyMetricGrid"></div>
+
+          <section class="surface">
+            <div class="history-list" id="historyList"></div>
+          </section>
+        </section>
+
+        <section class="view" id="services" aria-labelledby="servicesHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Menu</p>
+              <h3 id="servicesHeading">Services</h3>
+            </div>
+            <button class="ghost-button" type="button" id="addServiceButton">Add service</button>
+          </div>
+          <div class="service-table" id="serviceTable"></div>
+        </section>
+
+        <section class="view" id="settings" aria-labelledby="settingsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Shop Rules</p>
+              <h3 id="settingsHeading">Settings</h3>
+            </div>
+            <button class="primary-button" type="button" id="saveSettings">Save changes</button>
+          </div>
+          <div class="settings-grid">
+            <section class="surface">
+              <h3>Public Booking Page</h3>
+              <div class="settings-form">
+                <label>
+                  Shop name
+                  <input data-setting-field="shopName" />
+                </label>
+                <label>
+                  Small label
+                  <input data-setting-field="bookingLabel" />
+                </label>
+                <label>
+                  Headline
+                  <input data-setting-field="bookingTitle" />
+                </label>
+                <label>
+                  Page copy
+                  <textarea data-setting-field="bookingDescription" rows="4"></textarea>
+                </label>
+                <div class="form-row">
+                  <label>
+                    Rating badge
+                    <input data-setting-field="ratingText" />
+                  </label>
+                  <label>
+                    Phone display
+                    <input data-setting-field="phoneDisplay" />
+                  </label>
+                </div>
+                <label>
+                  Phone link
+                  <input data-setting-field="phoneHref" />
+                </label>
+                <label>
+                  Hero image URL
+                  <input data-setting-field="heroImage" />
+                </label>
+                <label>
+                  Upload hero image
+                  <input id="bookingImageUpload" type="file" accept="image/*" />
+                </label>
+              </div>
+            </section>
+            <section class="surface">
+              <h3>Booking Policy</h3>
+              <div class="settings-form">
+                <label class="toggle-row setting-toggle">
+                  <input data-setting-field="depositEnabled" type="checkbox" />
+                  <span>Collect a booking deposit</span>
+                </label>
+                <label>
+                  Deposit amount
+                  <input data-setting-field="depositAmount" type="number" min="0" />
+                </label>
+                <label class="toggle-row setting-toggle">
+                  <input data-setting-field="showAvailability" type="checkbox" />
+                  <span>Show open time slots to customers</span>
+                </label>
+                <label>
+                  Cancellation window
+                  <select>
+                    <option>12 hours</option>
+                    <option selected>24 hours</option>
+                    <option>48 hours</option>
+                  </select>
+                </label>
+                <label>
+                  Review link
+                  <input value="https://g.page/r/greenline-grooming/review" />
+                </label>
+                <label>
+                  Confirmation note
+                  <input data-setting-field="confirmationNote" />
+                </label>
+              </div>
+            </section>
+            <section class="surface">
+              <h3>SMS Reminders</h3>
+              <div class="settings-form">
+                <label class="toggle-row setting-toggle">
+                  <input data-setting-field="smsEnabled" type="checkbox" />
+                  <span>Enable customer text reminders</span>
+                </label>
+                <label>
+                  Reminder timing
+                  <select data-setting-field="smsReminderHours">
+                    <option value="2">2 hours before</option>
+                    <option value="6">6 hours before</option>
+                    <option value="24">24 hours before</option>
+                    <option value="48">48 hours before</option>
+                  </select>
+                </label>
+                <label class="toggle-row setting-toggle">
+                  <input data-setting-field="smsPickupEnabled" type="checkbox" />
+                  <span>Send pickup-ready texts</span>
+                </label>
+                <label>
+                  Reminder template
+                  <textarea data-setting-field="smsTemplate" rows="4"></textarea>
+                </label>
+                <label>
+                  Opt-out footer
+                  <input data-setting-field="smsOptOutText" />
+                </label>
+              </div>
+            </section>
+            <section class="surface settings-preview-panel">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Messaging</p>
+                  <h3>Reminder Queue</h3>
+                </div>
+                <span class="mini-count" id="messageQueueCount">0 ready</span>
+              </div>
+              <div class="message-queue" id="messageQueue"></div>
+            </section>
+            <section class="settings-preview-panel">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Preview</p>
+                  <h3>Customer booking page</h3>
+                </div>
+                <a class="ghost-button" id="publicPreviewLink" href="book.html">Open page</a>
+              </div>
+              <div class="public-page settings-public-preview">
+                <section class="public-hero" aria-labelledby="publicHeading">
+                  <div>
+                    <p class="eyebrow" id="publicShopName">Greenline Grooming</p>
+                    <h3 id="publicHeading">Book a calmer grooming day.</h3>
+                    <p id="publicDescription">
+                      San Francisco pet grooming with online deposits, reminders, and quick pickup texts.
+                    </p>
+                  </div>
+                  <div class="public-photo">
+                    <img
+                      id="publicHeroImage"
+                      src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80"
+                      alt="Customer booking page hero image"
+                    />
+                  </div>
+                </section>
+
+                <section class="public-booking surface" aria-labelledby="publicFormHeading">
+                  <div class="section-heading compact">
+                    <div>
+                      <p class="eyebrow" id="publicFormLabel">Online Booking</p>
+                      <h3 id="publicFormHeading">Choose a service</h3>
+                    </div>
+                    <span class="rating" id="publicRating">4.9 Google</span>
+                  </div>
+                  <div class="service-picker" id="publicServices"></div>
+                  <button class="primary-button full" id="publicRequestButton" type="button">
+                    Request selected time
+                  </button>
+                </section>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=commercial-flow"></script>
+  </body>
+</html>

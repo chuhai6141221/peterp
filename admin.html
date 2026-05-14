@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coatly Admin | Platform Management</title>
+    <meta
+      name="description"
+      content="Platform management console for Coatly pet grooming booking software."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-shell">
+      <aside class="admin-sidebar" aria-label="Admin navigation">
+        <a class="brand admin-brand" href="admin.html" aria-label="Coatly Admin home">
+          <div class="brand-mark" aria-hidden="true">C</div>
+          <div>
+            <p class="eyebrow">Coatly</p>
+            <h1>Admin</h1>
+          </div>
+        </a>
+
+        <nav class="nav-list" aria-label="Admin sections">
+          <button class="nav-item active" type="button" data-admin-view="overview">
+            <span aria-hidden="true">01</span>
+            Overview
+          </button>
+          <button class="nav-item" type="button" data-admin-view="shops">
+            <span aria-hidden="true">02</span>
+            Shops
+          </button>
+          <button class="nav-item" type="button" data-admin-view="billing">
+            <span aria-hidden="true">03</span>
+            Billing
+          </button>
+          <button class="nav-item" type="button" data-admin-view="support">
+            <span aria-hidden="true">04</span>
+            Support
+          </button>
+          <button class="nav-item" type="button" data-admin-view="settings">
+            <span aria-hidden="true">05</span>
+            Settings
+          </button>
+        </nav>
+
+        <div class="admin-sidebar-card">
+          <p class="eyebrow">Environment</p>
+          <strong>Prototype</strong>
+          <span>Local data only</span>
+        </div>
+      </aside>
+
+      <main class="admin-workspace">
+        <header class="topbar admin-topbar">
+          <div>
+            <p class="eyebrow">Platform Console</p>
+            <h2 id="adminViewTitle">Overview</h2>
+          </div>
+          <div class="topbar-actions">
+            <div class="search-box">
+              <label class="sr-only" for="adminSearch">Search shops</label>
+              <input id="adminSearch" type="search" placeholder="Search shop, owner, city, plan" />
+            </div>
+            <a class="ghost-button" href="index.html">Shop app</a>
+            <a class="ghost-button" href="book.html">Booking page</a>
+            <button class="primary-button" type="button" id="addShopButton">Add shop</button>
+          </div>
+        </header>
+
+        <section class="admin-view active" id="admin-overview" aria-labelledby="overviewHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Live Metrics</p>
+              <h3 id="overviewHeading">Platform Health</h3>
+            </div>
+            <span class="status-pill">Updated locally</span>
+          </div>
+
+          <div class="metric-grid admin-metric-grid" id="adminMetricGrid"></div>
+
+          <div class="admin-dashboard-grid">
+            <section class="surface">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Attention</p>
+                  <h3>Action Queue</h3>
+                </div>
+                <span class="mini-count" id="queueCount">0 items</span>
+              </div>
+              <div class="admin-list" id="adminQueue"></div>
+            </section>
+
+            <section class="surface">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Growth</p>
+                  <h3>Top Shops</h3>
+                </div>
+                <button class="text-button" type="button" data-admin-shortcut="shops">View all</button>
+              </div>
+              <div class="admin-list" id="topShops"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-view" id="admin-shops" aria-labelledby="shopsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Tenant Management</p>
+              <h3 id="shopsHeading">Pet Grooming Shops</h3>
+            </div>
+            <div class="segmented-control" id="shopStatusFilters" aria-label="Filter shops">
+              <button class="active" type="button" data-shop-filter="All">All</button>
+              <button type="button" data-shop-filter="Active">Active</button>
+              <button type="button" data-shop-filter="Trial">Trial</button>
+              <button type="button" data-shop-filter="Paused">Paused</button>
+            </div>
+          </div>
+
+          <div class="admin-shop-layout">
+            <section class="surface">
+              <div class="admin-table" id="shopTable"></div>
+            </section>
+            <aside class="surface admin-detail-panel" id="shopDetail"></aside>
+          </div>
+        </section>
+
+        <section class="admin-view" id="admin-billing" aria-labelledby="billingHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Revenue Ops</p>
+              <h3 id="billingHeading">Billing</h3>
+            </div>
+            <span class="status-pill" id="billingTotal">$0 MRR</span>
+          </div>
+          <div class="admin-table surface" id="billingTable"></div>
+        </section>
+
+        <section class="admin-view" id="admin-support" aria-labelledby="supportHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Success</p>
+              <h3 id="supportHeading">Support Tickets</h3>
+            </div>
+            <button class="ghost-button" type="button" id="addTicketButton">Add ticket</button>
+          </div>
+          <div class="support-grid" id="supportGrid"></div>
+        </section>
+
+        <section class="admin-view" id="admin-settings" aria-labelledby="platformSettingsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Controls</p>
+              <h3 id="platformSettingsHeading">Platform Settings</h3>
+            </div>
+            <button class="primary-button" type="button" id="saveAdminSettings">Save changes</button>
+          </div>
+
+          <div class="settings-grid">
+            <section class="surface">
+              <h3>Plans</h3>
+              <div class="settings-form">
+                <label>
+                  Starter price
+                  <input data-admin-setting="starterPrice" type="number" min="0" />
+                </label>
+                <label>
+                  Growth price
+                  <input data-admin-setting="growthPrice" type="number" min="0" />
+                </label>
+                <label>
+                  Trial length
+                  <select data-admin-setting="trialDays">
+                    <option value="7">7 days</option>
+                    <option value="14">14 days</option>
+                    <option value="30">30 days</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+            <section class="surface">
+              <h3>Risk Rules</h3>
+              <div class="toggle-list">
+                <label class="toggle-row setting-toggle">
+                  <input data-admin-setting="flagFailedPayments" type="checkbox" />
+                  <span>Flag failed payments</span>
+                </label>
+                <label class="toggle-row setting-toggle">
+                  <input data-admin-setting="flagLowUsage" type="checkbox" />
+                  <span>Flag shops with low booking activity</span>
+                </label>
+                <label class="toggle-row setting-toggle">
+                  <input data-admin-setting="notifyTrialEnding" type="checkbox" />
+                  <span>Notify when trials are ending</span>
+                </label>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
